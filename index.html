@@ -99,6 +99,16 @@
   }
   .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c9647d; }
   .btn.ghost { background: #fff; color: var(--plum); box-shadow: 0 4px 14px rgba(91, 58, 74, .12); font-size: 15px; padding: 10px 18px; }
+  .home {
+    position: absolute; left: 12px; top: calc(env(safe-area-inset-top, 0px) + 10px);
+    background: #fff; color: var(--plum); text-decoration: none; border-radius: 999px; padding: 9px 16px 9px 12px;
+    font-weight: 800; font-size: 15px; line-height: 22px; box-shadow: 0 4px 14px rgba(91, 58, 74, .12); touch-action: manipulation;
+  }
+  .home:active { transform: translateY(2px); }
+  @media (max-height: 620px) {   /* short screens: just the arrow, clear of the title */
+    .home { width: 40px; padding: 9px 0; text-align: center; }
+    .home span { display: none; }
+  }
   .hint { font-size: 14px; line-height: 1.45; opacity: .75; max-width: 280px; }
   .big { font-size: 64px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
   .newbest { color: var(--gold); font-weight: 800; }
@@ -157,6 +167,7 @@
   <div id="hint" class="hidden"><span>Tap to hop forward · swipe to dodge</span></div>
 
   <div id="menu" class="overlay">
+    <a class="home" href="../wedding-arcade/" aria-label="All games">‹<span> All games</span></a>
     <div class="couple" id="coupleName"></div>
     <h1 id="title"></h1>
     <div class="label">Who's running late?</div>
@@ -170,6 +181,7 @@
   </div>
 
   <div id="over" class="overlay hidden">
+    <a class="home" href="../wedding-arcade/" aria-label="All games">‹<span> All games</span></a>
     <canvas id="culprit" class="hidden" width="192" height="200"></canvas>
     <h2 id="overMsg"></h2>
     <div class="label hidden" id="overWho"></div>
